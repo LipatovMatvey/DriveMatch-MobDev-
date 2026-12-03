@@ -32,7 +32,8 @@ object InMemoryRentalRepository : RentalRepository {
             id = rentals.size + 1,
             carId = carId,
             hours = hours,
-            totalPrice = car.priceFor(hours)
+            totalPrice = car.priceFor(hours),
+            startedAtMillis = System.currentTimeMillis()
         )
         rentals.add(rental)
         return rental

@@ -19,5 +19,10 @@ data class Rental(
     /**
      * Стоимость всей аренды
      */
-    val totalPrice: Int
+    val totalPrice: Int,
+
+    /**
+     * Время начала аренды
+     */
+    val startedAtMillis: Long
 )

@@ -9,7 +9,7 @@ data class UserDto(
     val fullName: String,
     val birthDate: String,
     val city: String,
-    val licenseCategory: String,
+    val licenseCategories: List<String>,
     val licenseNumber: String,
     val licenseValidUntil: String,
     val balance: Int = 0
@@ -23,7 +23,7 @@ fun UserDto.toModel(): User = User(
     fullName = fullName,
     birthDate = birthDate,
     city = city,
-    licenseCategory = licenseCategory,
+    licenseCategories = licenseCategories,
     licenseNumber = licenseNumber,
     licenseValidUntil = licenseValidUntil,
     balance = balance
@@ -34,7 +34,7 @@ fun User.toDto(): UserDto = UserDto(
     fullName = fullName,
     birthDate = birthDate,
     city = city,
-    licenseCategory = licenseCategory,
+    licenseCategories = licenseCategories,
     licenseNumber = licenseNumber,
     licenseValidUntil = licenseValidUntil,
     balance = balance

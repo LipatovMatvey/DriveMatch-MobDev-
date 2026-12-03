@@ -151,6 +151,7 @@ fun CarsharingContainer(
             onConfirmRent = rentalsViewModel::onConfirmRent,
             onStartEditingProfile = profileViewModel::startEditing,
             onEditProfileFieldChange = profileViewModel::onFieldChange,
+            onCategoryToggleProfile = profileViewModel::onCategoryToggle,
             onTopUpProfile = profileViewModel::onTopUp,
             onSaveProfile = profileViewModel::onSave,
             onRetryLoad = carsViewModel::loadCars,
@@ -158,6 +159,7 @@ fun CarsharingContainer(
                 profileViewModel.loadProfile()
                 rentalsViewModel.loadRentals()
             },
+            onCancelRental = rentalsViewModel::cancelRental,
             modifier = Modifier.padding(innerPadding)
         )
     }

@@ -75,6 +75,12 @@ class RentalsViewModel(
         }
     }
 
+    fun cancelRental(rentalId: Int) {
+        _uiState.update { state ->
+            state.copy(items = state.items.filterNot { it.rental.id == rentalId })
+        }
+    }
+
     fun onIncreaseHours() {
         _uiState.update { state ->
             if (state.hours >= MAX_RENT_HOURS) state

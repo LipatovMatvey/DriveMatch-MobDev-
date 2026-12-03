@@ -109,4 +109,6 @@
     <string name="balance_topped_up">Вы пополнили баланс</string>
 
     <string name="balance_top_up_failed">Не удалось пополнить баланс</string>
+    <string name="rental_description">Арендовано на: </string>
+    <string name="rental_date">Дата аренды: </string>
 </resources>

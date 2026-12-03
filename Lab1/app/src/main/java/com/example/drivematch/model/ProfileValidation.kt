@@ -25,7 +25,7 @@ fun User.validate(today: LocalDate = LocalDate.now()): Map<ProfileField, Profile
     val errors = mutableMapOf<ProfileField, ProfileError>()
     validateFullName(fullName)?.let { errors[ProfileField.FULL_NAME] = it }
     if (city.isBlank()) errors[ProfileField.CITY] = ProfileError.EMPTY
-    if (licenseCategory.isBlank()) errors[ProfileField.LICENSE_CATEGORY] = ProfileError.EMPTY
+    if (licenseCategories.isEmpty()) errors[ProfileField.LICENSE_CATEGORY] = ProfileError.EMPTY
     validateLicenseNumber(licenseNumber)?.let { errors[ProfileField.LICENSE_NUMBER] = it }
     validateValidUntil(licenseValidUntil, today)?.let {
         errors[ProfileField.LICENSE_VALID_UNTIL] = it
@@ -36,7 +36,7 @@ fun User.validate(today: LocalDate = LocalDate.now()): Map<ProfileField, Profile
 fun User.normalized(): User = copy(
     fullName = fullName.trim().split(WHITESPACE).joinToString(" "),
     city = city.trim(),
-    licenseCategory = licenseCategory.trim(),
+    licenseCategories = licenseCategories,
     licenseNumber = formatLicenseNumber(licenseNumber),
     licenseValidUntil = licenseValidUntil.trim()
 )

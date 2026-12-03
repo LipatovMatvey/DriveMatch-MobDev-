@@ -16,7 +16,7 @@ class UserApi(
     suspend fun getUser(): UserDto = client.get("$baseUrl/profile").body()
 
     suspend fun updateUser(dto: UserDto): UserDto =
-        client.put("$baseUrl/profile") {
+        client.post("$baseUrl/profile") {
             contentType(ContentType.Application.Json)
             setBody(dto)
         }.body()

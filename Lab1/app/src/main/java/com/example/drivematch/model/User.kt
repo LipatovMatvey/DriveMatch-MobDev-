@@ -24,7 +24,7 @@ data class User(
     /**
      * Категории прав
      */
-    val licenseCategory: String,
+    val licenseCategories: List<String>,
 
     /**
      * Номер ВУ
@@ -39,9 +39,13 @@ data class User(
     /**
      * Баланс пользователя
      */
-    val balance: Int = 0
+    val balance: Int
 )
 
-fun User.hasBlankFields(): Boolean = listOf(
-    fullName, birthDate, city, licenseCategory, licenseNumber, licenseValidUntil
-).any { it.isBlank() }
+fun User.hasBlankFields(): Boolean {
+    val hasBlankStrings = listOf(
+        fullName, birthDate, city, licenseNumber, licenseValidUntil
+    ).any { it.isBlank() }
+
+    return hasBlankStrings || licenseCategories.isEmpty()
+}

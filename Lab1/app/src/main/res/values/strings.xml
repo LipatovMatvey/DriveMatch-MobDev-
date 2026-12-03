@@ -108,4 +108,7 @@
     <string name="balance_topped_up">Balance topped up</string>
 
     <string name="balance_top_up_failed">Failed to top up balance</string>
+    <string name="rental_description">Booked on: </string>
+    <string name="rental_date">Rental date: </string>
+
 </resources>

@@ -33,20 +33,14 @@ import com.example.drivematch.ui.theme.AppTheme
 
 
 @Composable
-fun CarDetailsScreen(
+fun CarDetailsContent(
     car: Car,
     modifier: Modifier = Modifier,
-    isFavourite: Boolean = false,
-    onToggleFavourite: () -> Unit = {},
-    onRentClick: () -> Unit = {}
+    titleAction: (@Composable () -> Unit)? = null,
+    priceAction: (@Composable () -> Unit)? = null
 ) {
-    Column(
-        modifier = modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(16.dp)
-    ) {
-        if (car.photos.isNotEmpty()){
+    Column(modifier = modifier) {
+        if (car.photos.isNotEmpty()) {
             CarPhotoCarousel(photos = car.photos)
             Spacer(modifier = Modifier.height(16.dp))
         }
@@ -60,21 +54,7 @@ fun CarDetailsScreen(
                 style = MaterialTheme.typography.headlineMedium,
                 modifier = Modifier.weight(1f)
             )
-            if (isFavourite) {
-                Button(onClick = onToggleFavourite) {
-                    Text(
-                        text = stringResource(R.string.fav_remove),
-                        style = MaterialTheme.typography.titleMedium
-                    )
-                }
-            } else {
-                OutlinedButton(onClick = onToggleFavourite) {
-                    Text(
-                        text = stringResource(R.string.fav_add),
-                        style = MaterialTheme.typography.titleMedium
-                    )
-                }
-            }
+            titleAction?.invoke()
         }
         Spacer(modifier = Modifier.height(8.dp))
         Row(
@@ -88,12 +68,7 @@ fun CarDetailsScreen(
                 color = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.weight(1f)
             )
-            Button(onClick = onRentClick) {
-                Text(
-                    text = stringResource(R.string.rent_car),
-                    style = MaterialTheme.typography.titleMedium
-                )
-            }
+            priceAction?.invoke()
         }
         Spacer(modifier = Modifier.height(24.dp))
         OutlinedCard(modifier = Modifier.fillMaxWidth()) {
@@ -112,6 +87,39 @@ fun CarDetailsScreen(
             SpecRow(R.string.spec_year, car.year.toString())
         }
     }
+}
+
+@Composable
+fun CarDetailsScreen(
+    car: Car,
+    modifier: Modifier = Modifier,
+    isFavourite: Boolean = false,
+    onToggleFavourite: () -> Unit = {},
+    onRentClick: () -> Unit = {}
+) {
+    CarDetailsContent(
+        car = car,
+        modifier = modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(16.dp),
+        titleAction = {
+            if (isFavourite) {
+                Button(onClick = onToggleFavourite) {
+                    Text(stringResource(R.string.fav_remove), style = MaterialTheme.typography.titleMedium)
+                }
+            } else {
+                OutlinedButton(onClick = onToggleFavourite) {
+                    Text(stringResource(R.string.fav_add), style = MaterialTheme.typography.titleMedium)
+                }
+            }
+        },
+        priceAction = {
+            Button(onClick = onRentClick) {
+                Text(stringResource(R.string.rent_car), style = MaterialTheme.typography.titleMedium)
+            }
+        }
+    )
 }
 
 

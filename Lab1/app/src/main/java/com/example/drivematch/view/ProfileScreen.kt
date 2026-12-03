@@ -1,6 +1,8 @@
 package com.example.drivematch.view
 
 
+import RentalDetailsDialog
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -31,6 +33,10 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -53,8 +59,11 @@ fun ProfileScreen(
     rentals: List<RentalItem>,
     onEditClick: () -> Unit,
     onTopUpClick: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onCancelRental: (Int) -> Unit
 ) {
+    var selectedRental by remember { mutableStateOf<RentalItem?>(null) }
+
     val profile = uiState.profile
     if (profile == null) {
         Box(modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
@@ -62,6 +71,7 @@ fun ProfileScreen(
         }
         return
     }
+
     Scaffold(
         modifier = modifier,
         topBar = {
@@ -108,7 +118,10 @@ fun ProfileScreen(
                 HorizontalDivider()
                 SpecRow(R.string.profile_city, profile.city)
                 HorizontalDivider()
-                SpecRow(R.string.profile_license_category, profile.licenseCategory)
+                SpecRow(
+                    R.string.profile_license_category,
+                    profile.licenseCategories.joinToString(", ")
+                )
                 HorizontalDivider()
                 SpecRow(R.string.profile_license_number, profile.licenseNumber)
                 HorizontalDivider()
@@ -135,6 +148,7 @@ fun ProfileScreen(
                             HorizontalDivider()
                         }
                         ListItem(
+                            modifier = Modifier.clickable { selectedRental = item },
                             headlineContent = { Text("${item.car.brand} ${item.car.model}") },
                             supportingContent = {
                                 Text(stringResource(R.string.rental_hours_value, item.rental.hours))
@@ -178,6 +192,16 @@ fun ProfileScreen(
             }
         }
     }
+    selectedRental?.let { item ->
+        RentalDetailsDialog(
+            rentalItem = item,
+            onDismiss = { selectedRental = null },
+            onCancelRental = {
+                onCancelRental(item.rental.id)
+                selectedRental = null
+            }
+        )
+    }
 }
 
 @Preview(showBackground = true, name = "Профиль RU", widthDp = 360, heightDp = 750, locale = "ru")
@@ -186,9 +210,10 @@ fun ProfileScreenPreviewRu() {
     AppTheme {
         ProfileScreen(
             uiState = ProfileUiState(profile = sampleUser1),
-            rentals = listOf(RentalItem(Rental(1, 1, 3, 1050), sampleCar1)),
+            rentals = listOf(RentalItem(Rental(1, 1, 3, 1050, 1950), sampleCar1)),
             onEditClick = {},
-            onTopUpClick = {}
+            onTopUpClick = {},
+            onCancelRental = {}
         )
     }
 }
@@ -201,7 +226,8 @@ fun ProfileScreenPreviewEn() {
             uiState = ProfileUiState(profile = sampleUser1),
             rentals = emptyList(),
             onEditClick = {},
-            onTopUpClick = {}
+            onTopUpClick = {},
+            onCancelRental = {}
         )
     }
 }

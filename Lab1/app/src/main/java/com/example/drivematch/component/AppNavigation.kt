@@ -94,10 +94,12 @@ fun AppNavHost(
     onConfirmRent: () -> Unit,
     onStartEditingProfile: () -> Unit,
     onEditProfileFieldChange: (ProfileField, String) -> Unit,
+    onCategoryToggleProfile: (String) -> Unit,
     onTopUpProfile: () -> Unit,
     onSaveProfile: () -> Unit,
     onRetryLoad: () -> Unit,
     onRetryProfile: () -> Unit,
+    onCancelRental: (Int) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     NavHost(
@@ -142,6 +144,7 @@ fun AppNavHost(
                                 navController.navigate(ROUTE_PROFILE_EDIT)
                             },
                             onTopUpClick = onTopUpProfile,
+                            onCancelRental = onCancelRental
                         )
                     }
                 }
@@ -200,6 +203,7 @@ fun AppNavHost(
                         editState = editState,
                         isSaving = profileUiState.isSaving,
                         onFieldChange = onEditProfileFieldChange,
+                        onCategoryToggle = onCategoryToggleProfile,
                         onSave = onSaveProfile
                     )
                 }

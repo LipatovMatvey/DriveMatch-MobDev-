@@ -12,8 +12,8 @@ fun createHttpClient(): HttpClient = HttpClient(OkHttp) {
         json(Json { ignoreUnknownKeys = true })
     }
     install(HttpTimeout) {
-        connectTimeoutMillis = 3_000
-        requestTimeoutMillis = 10_000
+        connectTimeoutMillis = 10_000
+        requestTimeoutMillis = 15_000
     }
     expectSuccess = true
 }

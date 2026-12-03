@@ -18,23 +18,18 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.drivematch.R
 import com.example.drivematch.component.ProfileTextField
-import com.example.drivematch.data.sampleUser1
+import com.example.drivematch.component.DropDownList
+import com.example.drivematch.component.CityDropDownList
 import com.example.drivematch.model.ProfileField
-import com.example.drivematch.model.User
-import com.example.drivematch.model.hasBlankFields
-import com.example.drivematch.model.validate
 import com.example.drivematch.ui.theme.AppTheme
 import com.example.drivematch.viewmodel.ProfileEditState
+
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -42,6 +37,7 @@ fun ProfileEditScreen(
     editState: ProfileEditState,
     isSaving: Boolean,
     onFieldChange: (ProfileField, String) -> Unit,
+    onCategoryToggle: (String) -> Unit,
     onSave: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -72,7 +68,7 @@ fun ProfileEditScreen(
                 labelRes = R.string.profile_full_name_label,
                 value = editState.fullName,
                 onValueChange = { onFieldChange(ProfileField.FULL_NAME, it) },
-                enabled = ! isSaving,
+                enabled = !isSaving,
                 error = editState.errors[ProfileField.FULL_NAME]
             )
             ProfileTextField(
@@ -83,17 +79,17 @@ fun ProfileEditScreen(
                 readOnly = true,
                 hintRes = R.string.profile_birth_date_readonly
             )
-            ProfileTextField(
-                labelRes = R.string.profile_city,
-                value = editState.city,
-                onValueChange = { onFieldChange(ProfileField.CITY, it) },
+            CityDropDownList(
+                cities = listOf("Пенза", "Санкт-Петербург", "Москва"),
+                selectedCity = editState.city,
+                onCitySelected = { onFieldChange(ProfileField.CITY, it) },
                 enabled = !isSaving,
                 error = editState.errors[ProfileField.CITY]
             )
-            ProfileTextField(
-                labelRes = R.string.profile_license_category,
-                value = editState.licenseCategory,
-                onValueChange = { onFieldChange(ProfileField.LICENSE_CATEGORY, it) },
+            DropDownList(
+                categories = listOf("A", "A1", "B", "B1", "C", "C1", "D", "D1", "BE", "CE", "DE", "M"),
+                selected = editState.licenseCategories.toSet(),
+                onToggle = onCategoryToggle,
                 enabled = !isSaving,
                 error = editState.errors[ProfileField.LICENSE_CATEGORY]
             )
@@ -142,13 +138,14 @@ fun ProfileEditScreenPreviewRu() {
                 fullName = "Иванов Иван Иванович",
                 birthDate = "15.03.1995",
                 city = "Москва",
-                licenseCategory = "B, B1",
+                licenseCategories = listOf("B", "B1"),
                 licenseNumber = "99 12 345678",
                 licenseValidUntil = "20.06.2032",
                 isValid = true
             ),
             isSaving = false,
             onFieldChange = { _, _ -> },
+            onCategoryToggle = {},
             onSave = {}
         )
     }
@@ -169,13 +166,14 @@ fun ProfileEditScreenPreviewEn() {
                 fullName = "John Doe",
                 birthDate = "15.03.1995",
                 city = "New York",
-                licenseCategory = "B, B1",
+                licenseCategories = listOf("B", "B1"),
                 licenseNumber = "99 12 345678",
                 licenseValidUntil = "20.06.2032",
                 isValid = true
             ),
             isSaving = false,
             onFieldChange = { _, _ -> },
+            onCategoryToggle = {},
             onSave = {}
         )
     }

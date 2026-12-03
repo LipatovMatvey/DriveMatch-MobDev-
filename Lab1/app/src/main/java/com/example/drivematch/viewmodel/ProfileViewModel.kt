@@ -80,14 +80,15 @@ class ProfileViewModel(
 
     fun startEditing() {
         val profile = _uiState.value.profile ?: return
-        val errors = profile.validate()
+        val categoriesList = profile.licenseCategories
+        val errors = profile.copy(licenseCategories = categoriesList).validate()
         _uiState.update {
             it.copy(
                 editState = ProfileEditState(
                     fullName = profile.fullName,
                     birthDate = profile.birthDate,
                     city = profile.city,
-                    licenseCategory = profile.licenseCategory,
+                    licenseCategories = categoriesList,
                     licenseNumber = profile.licenseNumber,
                     licenseValidUntil = profile.licenseValidUntil,
                     errors = errors,
@@ -102,14 +103,43 @@ class ProfileViewModel(
         val updated = when (field) {
             ProfileField.FULL_NAME -> current.copy(fullName = value)
             ProfileField.CITY -> current.copy(city = value)
-            ProfileField.LICENSE_CATEGORY -> current.copy(licenseCategory = value)
+            ProfileField.LICENSE_CATEGORY -> current.copy(
+                licenseCategories = value.split(",").map { it.trim() }.filter { it.isNotBlank() }.distinct()
+            )
             ProfileField.LICENSE_NUMBER -> current.copy(licenseNumber = value)
             ProfileField.LICENSE_VALID_UNTIL -> current.copy(licenseValidUntil = value)
         }
         val draftUser = _uiState.value.profile?.copy(
             fullName = updated.fullName.trim(),
             city = updated.city.trim(),
-            licenseCategory = updated.licenseCategory.trim(),
+            licenseCategories = updated.licenseCategories,
+            licenseNumber = updated.licenseNumber.trim(),
+            licenseValidUntil = updated.licenseValidUntil.trim()
+        )
+        val errors = draftUser?.validate() ?: emptyMap()
+        val isValid = errors.isEmpty() && draftUser?.hasBlankFields() == false
+        _uiState.update { it.copy(editState = updated.copy(errors = errors, isValid = isValid)) }
+    }
+
+    fun onCategoryToggle(category: String) {
+        val current = _uiState.value.editState ?: return
+        val currentCategories = current.licenseCategories
+            .flatMap { it.split(",") }
+            .map { it.trim() }
+            .filter { it.isNotBlank() }
+            .distinct()
+            .toSet()
+        val updatedCategories = if (category in currentCategories) {
+            currentCategories - category
+        } else {
+            currentCategories + category
+        }
+        val updatedList = updatedCategories.toList()
+        val updated = current.copy(licenseCategories = updatedList)
+        val draftUser = _uiState.value.profile?.copy(
+            fullName = updated.fullName.trim(),
+            city = updated.city.trim(),
+            licenseCategories = updated.licenseCategories,
             licenseNumber = updated.licenseNumber.trim(),
             licenseValidUntil = updated.licenseValidUntil.trim()
         )
@@ -125,7 +155,7 @@ class ProfileViewModel(
         val user = currentProfile.copy(
             fullName = editState.fullName.trim(),
             city = editState.city.trim(),
-            licenseCategory = editState.licenseCategory.trim(),
+            licenseCategories = editState.licenseCategories,
             licenseNumber = editState.licenseNumber.trim(),
             licenseValidUntil = editState.licenseValidUntil.trim()
         )
@@ -134,12 +164,12 @@ class ProfileViewModel(
             try {
                 val saved = repository.updateUser(user.normalized())
                 _uiState.update { it.copy(profile = saved, editState = null) }
-                _events.trySend(ProfileEvent.Saved)
+                _events.send(ProfileEvent.Saved)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
                 Log.e("ProfileViewModel", "save failed", e)
-                _events.trySend(ProfileEvent.SaveFailed)
+                _events.send(ProfileEvent.SaveFailed)
             } finally {
                 _uiState.update { it.copy(isSaving = false) }
             }

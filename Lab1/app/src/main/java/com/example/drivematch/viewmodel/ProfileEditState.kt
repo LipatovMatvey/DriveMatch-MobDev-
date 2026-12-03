@@ -9,7 +9,7 @@ data class ProfileEditState(
     val fullName: String = "",
     val birthDate: String = "",
     val city: String = "",
-    val licenseCategory: String = "",
+    val licenseCategories: List<String> = emptyList(),
     val licenseNumber: String = "",
     val licenseValidUntil: String = "",
     val errors: Map<ProfileField, ProfileError> = emptyMap(),
