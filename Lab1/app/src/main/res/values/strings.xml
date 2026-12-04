@@ -108,8 +108,14 @@
     <string name="balance_topped_up">Balance topped up</string>
 
     <string name="balance_top_up_failed">Failed to top up balance</string>
+
     <string name="rental_description">Booked on: </string>
     <string name="rental_date">Rental date: </string>
+
+    <string name="rental_cancellation">cancel the rental?</string>
+    <string name="rental_cancellation_desc">The rental will be cancelled. This action cannot be undone.</string>
+    <string name="rental_cancellation_text">Cancel rental</string>
+    <string name="back">Back</string>
 
     <string name="rent_insufficient_funds">Insufficient funds. You need %1$d more</string>
     <string name="rent_top_up">Top up balance</string>

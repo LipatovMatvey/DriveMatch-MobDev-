@@ -109,8 +109,14 @@
     <string name="balance_topped_up">Вы пополнили баланс</string>
 
     <string name="balance_top_up_failed">Не удалось пополнить баланс</string>
+
     <string name="rental_description">Арендовано на: </string>
     <string name="rental_date">Дата аренды: </string>
+
+    <string name="rental_cancellation">Отменить аренду?</string>
+    <string name="rental_cancellation_desc">Аренда будет отменена. Это действие нельзя вернуть.</string>
+    <string name="rental_cancellation_text">Отменить аренду</string>
+    <string name="back">Назад</string>
 
     <string name="rent_insufficient_funds">Недостаточно средств. Не хватает %1$d</string>
     <string name="rent_top_up">Пополнить баланс</string>

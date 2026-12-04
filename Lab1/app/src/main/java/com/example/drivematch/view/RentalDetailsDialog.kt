@@ -26,12 +26,11 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import com.example.drivematch.R
-import com.example.drivematch.component.formatRentalDate
 import com.example.drivematch.data.sampleCar1
 import com.example.drivematch.model.Rental
 import com.example.drivematch.model.RentalItem
-
+import com.example.drivematch.R
+import com.example.drivematch.component.formatRentalDate
 
 @Composable
 fun RentalDetailsDialog(
@@ -93,21 +92,21 @@ fun RentalDetailsDialog(
                     onClick = { showConfirm = true },
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Text("Отменить аренду", style = MaterialTheme.typography.headlineSmall)
+                    Text(stringResource(R.string.rental_cancellation_text), style = MaterialTheme.typography.headlineSmall)
                 }
                 if (showConfirm) {
                     AlertDialog(
                         onDismissRequest = { showConfirm = false },
-                        title = { Text("Отменить аренду?") },
-                        text = { Text("Аренда будет отменена. Это действие нельзя вернуть.") },
+                        title = { Text(stringResource(R.string.rental_cancellation)) },
+                        text = { Text(stringResource(R.string.rental_cancellation_desc)) },
                         confirmButton = {
                             TextButton(onClick = {
                                 showConfirm = false
                                 onCancelRental()
-                            }) { Text("Отменить аренду") }
+                            }) { Text(stringResource(R.string.rental_cancellation_text)) }
                         },
                         dismissButton = {
-                            TextButton(onClick = { showConfirm = false }) { Text("Назад") }
+                            TextButton(onClick = { showConfirm = false }) { Text(stringResource(R.string.back)) }
                         }
                     )
                 }
@@ -117,7 +116,7 @@ fun RentalDetailsDialog(
 }
 
 @Composable
-@Preview(showBackground = true, name = "Диалоговое окно аренду RU", widthDp = 360, heightDp = 750, locale = "ru")
+@Preview(showBackground = true, name = "Диалоговое окно аренды RU", widthDp = 360, heightDp = 750, locale = "ru")
 fun RentalDetailsDialogPreview() {
     MaterialTheme {
         RentalDetailsDialog(
