@@ -100,6 +100,7 @@ fun CarsharingContainer(
         rentalsViewModel.events.collect { event ->
             when (event) {
                 RentalEvent.Created -> {
+                    profileViewModel.refreshProfile()
                     navController.popBackStack()
                     showMessage(rentCreatedMessage)
                 }
