@@ -182,8 +182,10 @@ fun AppNavHost(
                     }
                     RentScreen(
                         uiState = rentalsUiState,
+                        balance = profileUiState.profile?.balance,
                         onIncreaseHours = onIncreaseHours,
                         onDecreaseHours = onDecreaseHours,
+                        onTopUp = onTopUpProfile,
                         onConfirm = onConfirmRent
                     )
                 } else {
