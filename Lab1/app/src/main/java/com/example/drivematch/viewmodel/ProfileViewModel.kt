@@ -78,6 +78,19 @@ class ProfileViewModel(
         }
     }
 
+    fun refreshProfile() {
+        viewModelScope.launch {
+            try {
+                val profile = repository.getUser()
+                _uiState.update { it.copy(profile = profile) }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.e("ProfileViewModel", "refresh failed", e)
+            }
+        }
+    }
+
     fun startEditing() {
         val profile = _uiState.value.profile ?: return
         val categoriesList = profile.licenseCategories
