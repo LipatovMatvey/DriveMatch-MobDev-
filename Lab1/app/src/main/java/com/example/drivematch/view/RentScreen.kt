@@ -18,6 +18,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedIconButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -36,8 +37,10 @@ import com.example.drivematch.viewmodel.RentalsUiState
 @Composable
 fun RentScreen(
     uiState: RentalsUiState,
+    balance: Int?,
     onIncreaseHours: () -> Unit,
     onDecreaseHours: () -> Unit,
+    onTopUp: () -> Unit,
     onConfirm: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -48,6 +51,8 @@ fun RentScreen(
         }
         return
     }
+    val missing = if (balance != null) uiState.totalPrice - balance else 0
+    val enoughBalance = balance != null && missing <= 0
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -102,10 +107,22 @@ fun RentScreen(
             text = stringResource(R.string.rent_total, uiState.totalPrice),
             style = MaterialTheme.typography.headlineSmall
         )
+        if (balance != null && !enoughBalance) {
+            Spacer(Modifier.height(8.dp))
+            Text(
+                text = stringResource(R.string.rent_insufficient_funds, missing),
+                color = MaterialTheme.colorScheme.error,
+                style = MaterialTheme.typography.bodyMedium
+            )
+            Spacer(Modifier.height(8.dp))
+            OutlinedButton(onClick = onTopUp, enabled = !uiState.isSubmitting) {
+                Text(stringResource(R.string.rent_top_up))
+            }
+        }
         Spacer(Modifier.height(24.dp))
         Button(
             onClick = onConfirm,
-            enabled = ! uiState.isSubmitting,
+            enabled = enoughBalance && !uiState.isSubmitting,
             modifier = Modifier.fillMaxWidth()
         ) {
             Text(
@@ -123,8 +140,10 @@ fun RentScreenPreviewRu() {
         Surface(color = MaterialTheme.colorScheme.background) {
             RentScreen(
                 uiState = RentalsUiState(selectedCar = sampleCar1, hours = 3),
+                balance = 500,
                 onIncreaseHours = {},
                 onDecreaseHours = {},
+                onTopUp = {},
                 onConfirm = {})
         }
     }
@@ -137,8 +156,10 @@ fun RentScreenPreviewEn() {
         Surface(color = MaterialTheme.colorScheme.background) {
             RentScreen(
                 uiState = RentalsUiState(selectedCar = sampleCar1, hours = 3),
+                balance = 500,
                 onIncreaseHours = {},
                 onDecreaseHours = {},
+                onTopUp = {},
                 onConfirm = {})
         }
     }

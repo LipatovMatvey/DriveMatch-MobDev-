@@ -111,4 +111,6 @@
     <string name="rental_description">Booked on: </string>
     <string name="rental_date">Rental date: </string>
 
+    <string name="rent_insufficient_funds">Insufficient funds. You need %1$d more</string>
+    <string name="rent_top_up">Top up balance</string>
 </resources>

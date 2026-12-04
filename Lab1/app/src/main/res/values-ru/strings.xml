@@ -111,4 +111,7 @@
     <string name="balance_top_up_failed">Не удалось пополнить баланс</string>
     <string name="rental_description">Арендовано на: </string>
     <string name="rental_date">Дата аренды: </string>
+
+    <string name="rent_insufficient_funds">Недостаточно средств. Не хватает %1$d</string>
+    <string name="rent_top_up">Пополнить баланс</string>
 </resources>
