@@ -37,3 +37,4 @@ fun CarDto.toModel(baseUrl: String): Car = Car(
     color = color,
     year = year
 )
+

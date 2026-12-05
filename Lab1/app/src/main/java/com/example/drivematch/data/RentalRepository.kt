@@ -19,6 +19,8 @@ interface RentalRepository {
      * Список аренд вместе с данными автомобилей
      */
     suspend fun getRentalItems(): List<RentalItem>
+
+    suspend fun cancelRental(id: Int)
 }
 
 object InMemoryRentalRepository : RentalRepository {
@@ -46,5 +48,9 @@ object InMemoryRentalRepository : RentalRepository {
                 carsById[rental.carId]?.let { car -> RentalItem(rental, car) }
             }
             .asReversed()
+    }
+
+    override suspend fun cancelRental(id: Int) {
+        rentals.removeAll { it.id == id }
     }
 }

@@ -76,8 +76,17 @@ class RentalsViewModel(
     }
 
     fun cancelRental(rentalId: Int) {
-        _uiState.update { state ->
-            state.copy(items = state.items.filterNot { it.rental.id == rentalId })
+        viewModelScope.launch {
+            try {
+                rentalRepository.cancelRental(rentalId)
+                _uiState.update { state ->
+                    state.copy(items = state.items.filterNot { it.rental.id == rentalId })
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.e("RentalsViewModel", "cancel failed", e)
+            }
         }
     }
 

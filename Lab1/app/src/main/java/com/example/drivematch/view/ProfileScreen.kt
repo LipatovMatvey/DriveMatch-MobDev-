@@ -1,6 +1,5 @@
 package com.example.drivematch.view
 
-
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -42,7 +41,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.example.drivematch.R
 import com.example.drivematch.component.SpecRow
 import com.example.drivematch.data.sampleCar1
 import com.example.drivematch.data.sampleUser1
@@ -50,6 +48,7 @@ import com.example.drivematch.model.Rental
 import com.example.drivematch.model.RentalItem
 import com.example.drivematch.ui.theme.AppTheme
 import com.example.drivematch.viewmodel.ProfileUiState
+import com.example.drivematch.R
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
