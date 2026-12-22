@@ -42,6 +42,9 @@ class ProfileViewModel(
         loadProfile()
     }
 
+    /**
+     * Загрузка профиля с отображением состояния загрузки и ошибки
+     */
     fun loadProfile() {
         if (loadJob?.isActive == true) return
         _uiState.update { it.copy(isLoading = true, isError = false) }
@@ -60,6 +63,9 @@ class ProfileViewModel(
 
     private var topUpJob: Job? = null
 
+    /**
+     * Пополнение баланса на
+     */
     fun onTopUp() {
         if (topUpJob?.isActive == true) return
         topUpJob = viewModelScope.launch {
@@ -78,6 +84,9 @@ class ProfileViewModel(
         }
     }
 
+    /**
+     * Фоновое обновление профиля без индикатора загрузки
+     */
     fun refreshProfile() {
         viewModelScope.launch {
             try {
@@ -91,6 +100,9 @@ class ProfileViewModel(
         }
     }
 
+    /**
+     * Переход в режим редактирования: заполнение формы данными профиля и их первичная проверка
+     */
     fun startEditing() {
         val profile = _uiState.value.profile ?: return
         val categoriesList = profile.licenseCategories
@@ -111,6 +123,9 @@ class ProfileViewModel(
         }
     }
 
+    /**
+     * Изменение значения поля формы
+     */
     fun onFieldChange(field: ProfileField, value: String) {
         val current = _uiState.value.editState ?: return
         val updated = when (field) {
@@ -134,6 +149,9 @@ class ProfileViewModel(
         _uiState.update { it.copy(editState = updated.copy(errors = errors, isValid = isValid)) }
     }
 
+    /**
+     * Добавление или удаление категории прав с повторной проверкой данных
+     */
     fun onCategoryToggle(category: String) {
         val current = _uiState.value.editState ?: return
         val currentCategories = current.licenseCategories
@@ -161,6 +179,9 @@ class ProfileViewModel(
         _uiState.update { it.copy(editState = updated.copy(errors = errors, isValid = isValid)) }
     }
 
+    /**
+     * Сохранение изменений профиля
+     */
     fun onSave() {
         val editState = _uiState.value.editState ?: return
         val currentProfile = _uiState.value.profile ?: return
