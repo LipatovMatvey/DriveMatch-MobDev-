@@ -2,13 +2,17 @@ package com.example.drivematch.data
 
 import com.example.drivematch.model.Rental
 import com.example.drivematch.model.RentalItem
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.update
 
 interface RentalRepository {
 
     /**
      * Получение списка всех арендованных автомобилей
      */
-    suspend fun getRentals(): List<Rental>
+    fun getRentals(): Flow<List<Rental>>
 
     /**
      * Создание аренды
@@ -18,39 +22,46 @@ interface RentalRepository {
     /**
      * Список аренд вместе с данными автомобилей
      */
-    suspend fun getRentalItems(): List<RentalItem>
+    fun getRentalItems(): Flow<List<RentalItem>>
 
+    /**
+     * Отмена аренды по её идентификатору
+     */
     suspend fun cancelRental(id: Int)
+
+    /**
+     * Обновление данных об автомобилях
+     */
+    suspend fun refreshCars()
 }
 
 object InMemoryRentalRepository : RentalRepository {
-    private val rentals = mutableListOf<Rental>()
+    private val rentals = MutableStateFlow<List<Rental>>(emptyList())
 
-    override suspend fun getRentals(): List<Rental> = rentals.toList()
+    override fun getRentals(): Flow<List<Rental>> = rentals
 
     override suspend fun createRental(carId: Int, hours: Int): Rental {
         val car = carsData.first {it.id == carId}
         val rental = Rental(
-            id = rentals.size + 1,
+            id = (rentals.value.maxOfOrNull { it.id } ?: 0) + 1,
             carId = carId,
             hours = hours,
             totalPrice = car.priceFor(hours),
             startedAtMillis = System.currentTimeMillis()
         )
-        rentals.add(rental)
+        rentals.update { it + rental }
         return rental
     }
 
-    override suspend fun getRentalItems(): List<RentalItem> {
+    override fun getRentalItems(): Flow<List<RentalItem>> = rentals.map { list ->
         val carsById = carsData.associateBy { it.id }
-        return rentals
-            .mapNotNull { rental ->
-                carsById[rental.carId]?.let { car -> RentalItem(rental, car) }
-            }
+        list.mapNotNull { rental -> carsById[rental.carId]?.let { RentalItem(rental, it) } }
             .asReversed()
     }
 
     override suspend fun cancelRental(id: Int) {
-        rentals.removeAll { it.id == id }
+        rentals.update { list -> list.filterNot { it.id == id } }
     }
+
+    override suspend fun refreshCars() = Unit
 }
