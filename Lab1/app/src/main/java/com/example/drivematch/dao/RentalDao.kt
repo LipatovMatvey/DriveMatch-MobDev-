@@ -4,11 +4,13 @@ import androidx.room3.Dao
 import androidx.room3.Query
 import androidx.room3.Upsert
 import com.example.drivematch.entity.RentalEntity
+import kotlinx.coroutines.flow.Flow
+
 
 @Dao
 interface RentalDao {
     @Query("SELECT * FROM rentals")
-    suspend fun getAll(): List<RentalEntity>
+    fun getAll(): Flow<List<RentalEntity>>
 
     @Query("SELECT * FROM rentals WHERE id = :id")
     suspend fun getById(id: Int): RentalEntity?
