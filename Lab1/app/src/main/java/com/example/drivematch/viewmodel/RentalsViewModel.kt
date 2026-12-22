@@ -5,7 +5,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.drivematch.data.RentalRepository
 import com.example.drivematch.model.Car
-import com.example.drivematch.model.RentalItem
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -31,13 +30,21 @@ class RentalsViewModel(
     val events = _events.receiveAsFlow()
 
     init {
+        viewModelScope.launch {
+            rentalRepository.getRentalItems().collect { items ->
+                _uiState.update { it.copy(items = items) }
+            }
+        }
         loadRentals()
     }
 
+    /**
+     * Обновление данных об автомобилях для списка аренд
+     */
     fun loadRentals() {
         viewModelScope.launch {
             try {
-                _uiState.update { it.copy(items = rentalRepository.getRentalItems()) }
+                rentalRepository.refreshCars()
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
@@ -46,6 +53,9 @@ class RentalsViewModel(
         }
     }
 
+    /**
+     * Создание аренды выбранного автомобиля на выбранное количество часов
+     */
     fun onConfirmRent() {
         val state = _uiState.value
         val car = state.selectedCar ?: return
@@ -53,10 +63,7 @@ class RentalsViewModel(
         _uiState.update { it.copy(isSubmitting = true) }
         viewModelScope.launch {
             try {
-                val rental = rentalRepository.createRental(car.id, state.hours)
-                _uiState.update { current ->
-                    current.copy(items = listOf(RentalItem(rental, car)) + current.items)
-                }
+                rentalRepository.createRental(car.id, state.hours)
                 _events.trySend(RentalEvent.Created)
             } catch (e: CancellationException) {
                 throw e
@@ -69,19 +76,22 @@ class RentalsViewModel(
         }
     }
 
+    /**
+     * Выбор автомобиля для аренды со сбросом количества часов до минимального
+     */
     fun selectCar(car: Car) {
         _uiState.update {
             it.copy(selectedCar = car, hours = MIN_RENT_HOURS)
         }
     }
 
+    /**
+     * Отмена аренды по её идентификатору
+     */
     fun cancelRental(rentalId: Int) {
         viewModelScope.launch {
             try {
                 rentalRepository.cancelRental(rentalId)
-                _uiState.update { state ->
-                    state.copy(items = state.items.filterNot { it.rental.id == rentalId })
-                }
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
@@ -90,6 +100,9 @@ class RentalsViewModel(
         }
     }
 
+    /**
+     * Увеличение срока аренды на час
+     */
     fun onIncreaseHours() {
         _uiState.update { state ->
             if (state.hours >= MAX_RENT_HOURS) state
@@ -97,6 +110,9 @@ class RentalsViewModel(
         }
     }
 
+    /**
+     * Уменьшение срока аренды на час
+     */
     fun onDecreaseHours() {
         _uiState.update { state ->
             if (state.hours <= MIN_RENT_HOURS) state
