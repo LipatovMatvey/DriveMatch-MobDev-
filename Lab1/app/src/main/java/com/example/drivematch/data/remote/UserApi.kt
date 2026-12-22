@@ -13,14 +13,24 @@ class UserApi(
     private val client: HttpClient,
     private val baseUrl: String
 ) {
+
+    /**
+     * Получение профиля пользователя
+     */
     suspend fun getUser(): UserDto = client.get("$baseUrl/profile").body()
 
+    /**
+     * Обновление профиля пользователя
+     */
     suspend fun updateUser(dto: UserDto): UserDto =
         client.post("$baseUrl/profile") {
             contentType(ContentType.Application.Json)
             setBody(dto)
         }.body()
 
+    /**
+     * Пополнение баланса на указанную сумму
+     */
     suspend fun topUp(amount: Int): UserDto =
         client.post("$baseUrl/profile/balance/top-up") {
             contentType(ContentType.Application.Json)
