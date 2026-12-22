@@ -23,7 +23,6 @@ data class CarEntity(
     @ColumnInfo(name = "transmissionType") val transmissionType : TransmissionType,
     @ColumnInfo(name = "color") val color : CarColor,
     @ColumnInfo(name = "year") val year : Int
-
 )
 
 fun CarEntity.toModel(): Car = Car(
