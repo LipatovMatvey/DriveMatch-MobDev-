@@ -87,7 +87,7 @@ fun ProfileEditScreen(
                 error = editState.errors[ProfileField.CITY]
             )
             DropDownList(
-                categories = listOf("A", "A1", "B", "B1", "C", "C1", "D", "D1", "BE", "CE", "DE", "M"),
+                categories = listOf("A", "A1", "B", "B1", "C", "C1", "M"),
                 selected = editState.licenseCategories.toSet(),
                 onToggle = onCategoryToggle,
                 enabled = !isSaving,
