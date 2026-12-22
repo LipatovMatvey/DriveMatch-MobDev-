@@ -8,5 +8,9 @@ class CarApi(
     private val client: HttpClient,
     private val baseUrl: String
 ) {
+
+    /**
+     * Получение списка автомобилей с сервера
+     */
     suspend fun getCars(): List<CarDto> = client.get("$baseUrl/cars").body()
 }
